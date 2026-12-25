@@ -6,6 +6,12 @@
     50
   ],
   [
+    "chkpwd/iac",
+    "https://github.com/chkpwd/iac",
+    "main",
+    106
+  ],
+  [
     "1Solon/Home-Server-Configuration",
     "https://github.com/1Solon/Home-Server-Configuration",
     "master",
@@ -18,8 +24,8 @@
     0
   ],
   [
-    "Alexsaphir/K3s-Flux",
-    "https://github.com/Alexsaphir/K3s-Flux",
+    "Alexsaphir/Talos-Flux",
+    "https://github.com/Alexsaphir/Talos-Flux",
     "main",
     5
   ],
@@ -880,12 +886,6 @@
     "https://github.com/bjw-s-labs/home-ops",
     "main",
     617
-  ],
-  [
-    "bjw-s/home-ops",
-    "https://github.com/bjw-s/home-ops",
-    "main",
-    395
   ],
   [
     "blackjid/home-ops",
