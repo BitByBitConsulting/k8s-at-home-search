@@ -1,7 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { Database } from "sqlite";
-import sqlite3 from "sqlite3";
+import type { DatabaseSync } from "node:sqlite";
 import { marked } from 'marked';
 
 import { dirname } from 'path';
@@ -17,7 +16,6 @@ import { CollectorData, ReleaseInfo, RepoInfo, ValuesData, PageData, MINIMUM_COU
 import { mode, simplifyURL } from '../../utils';
 
 const window = new JSDOM('<!DOCTYPE html>').window;
-// @ts-expect-error
 const DOMPurify = createDOMPurify(window);
 
 
@@ -120,8 +118,8 @@ function releaseKey(_url: string, chart_name: string, release_name: string) {
 
 
 export async function collector(
-  db: Database<sqlite3.Database, sqlite3.Statement>,
-  dbExtended: Database<sqlite3.Database, sqlite3.Statement>
+  db: DatabaseSync,
+  dbExtended: DatabaseSync
 ): Promise<CollectorData> {
   const query = `select 
     hrep.helm_repo_url,
@@ -178,7 +176,7 @@ export async function collector(
 union all
   select
     rel.helm_repo_url as helm_repo_url,  
-    "" as helm_repo_name,
+    '' as helm_repo_name,
     rel.chart_name,
     rel.chart_version,
     rel.release_name,
@@ -198,10 +196,7 @@ union all
   const releases: Record<string, ReleaseInfo> = {};
   const count: Record<string, number> = {}
   const repos: Record<string, RepoInfo[]> = {};
-  await db.each(query, (err, row) => {
-    if (err) {
-      throw err;
-    }
+  for (const row of db.prepare(query).iterate() as Iterable<any>) {
     const { chart_name, chart_version, release_name } = row;
     const helm_repo_url = mergeHelmURL(row.helm_repo_url);
 
@@ -236,7 +231,7 @@ union all
         timestamp: row.timestamp,
       }
     );
-  });
+  }
   const keys = Array.from(keySet);
   const values: Record<string, ValueTree> = {};
   for (const key of keys) {
@@ -251,13 +246,9 @@ union all
           )
         where url in (${urls.map(() => '?').join(',')})
 `;
-    await dbExtended.each(query, urls, (err, row) => {
-      if (err) {
-        throw err;
-      }
-      const { url, val } = row;
+    for (const { url, val } of dbExtended.prepare(query).iterate(...urls) as Iterable<any>) {
       values[url] = JSON.parse(val);
-    });
+    }
   }
   return {
     releases: Object.values(releases).map(r => ({ ...r, count: count[r.key] })),
@@ -505,7 +496,8 @@ export function pageGenerator(
 
     if (fs.existsSync(docPath)) {
       doc = DOMPurify.sanitize(marked.parse(
-        fs.readFileSync(docPath, 'utf-8').replace(/^[\u200B\u200C\u200D\u200E\u200F\uFEFF]/, "")
+        fs.readFileSync(docPath, 'utf-8').replace(/^[\u200B\u200C\u200D\u200E\u200F\uFEFF]/, ""),
+        { async: false }
       ));
     } else {
       // console.log("No doc for", name);

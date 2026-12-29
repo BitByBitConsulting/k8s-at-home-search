@@ -17,7 +17,7 @@ function Highlight(props: {text: string, keyword: string}) {
 
 function Copy({id, text}: {id: string, text: string}) {
     return <button
-    className="text-sm bg-gray-200 dark:bg-gray-800 dark:text-gray-200 text-gray-800 rounded px-1 border
+    className="text-sm bg-gray-200 dark:bg-gray-800 dark:text-gray-200 text-gray-800 rounded-sm px-1 border
     border-gray-300 dark:border-gray-700 hover:bg-gray-300 dark:hover:bg-gray-700"
     id={"copy-button-" + id}
     onClick={() => {

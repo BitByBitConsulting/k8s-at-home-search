@@ -544,7 +544,7 @@ spec:
         <button
           className="bg-blue-500 hover:bg-blue-700 text-white
           dark:bg-gray-700 dark:hover:bg-gray-600 dark:text-gray-100
-            py-1 px-1 rounded mt-3 mb-3 text-sm"
+            py-1 px-1 rounded-sm mt-3 mb-3 text-sm"
           onClick={() => setShowAll(true)}
         >
           See all {repos.length} releases

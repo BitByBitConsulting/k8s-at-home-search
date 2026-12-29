@@ -1,4 +1,3 @@
-#!/usr/bin/env ts-node
 import fs from 'node:fs'
 import path from 'node:path'
 import { Renderer } from './renderer'
@@ -17,6 +16,7 @@ const renderer = new Renderer()
     await renderer.prepareData();
 
 
+    // @ts-ignore: only exists after `vite build --ssr`
     const { render }: { render: RenderFunction } = await import('./dist/server/entry-server.js');
 
     async function generatePage(url: string) {

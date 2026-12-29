@@ -1,10 +1,10 @@
-import { BrowserRouter, HashRouter, Route, RouterProvider, Routes, createHashRouter } from 'react-router-dom'
+import { Route, Routes } from 'react-router'
 import HelmRelease from './pages/helm-release';
 import Home from './pages/index';
 import styles from "./index.css?inline"
 import { SearchBar, SearchMode } from './components/search';
 import { AppData as HRAppData, denormalize } from './generators/helm-release/models';
-import GitHubButton from 'react-github-btn';
+import GitHubButton from './components/github-button';
 import { Top } from './pages/top';
 import { Repo } from './pages/repo';
 import Grep from './pages/grep';

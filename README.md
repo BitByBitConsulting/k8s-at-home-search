@@ -45,13 +45,12 @@ Setting up `repos.db` charts table:
 python3 search.py
 ```
 
-**Setting up the frontend**
+**Setting up the frontend** (Node.js 24 or newer)
 
 ```
-wget https://github.com/Whazor/k8s-at-home-search/releases/latest/download/repos.db.zz -P frontend/public/
-wget https://github.com/Whazor/k8s-at-home-search/releases/latest/download/repos-extended.db.zz -P frontend/public/
+npx zx ./scripts/download.mjs
 
-cd frontend/
+cd web/
 yarn install
 yarn run dev
 ```

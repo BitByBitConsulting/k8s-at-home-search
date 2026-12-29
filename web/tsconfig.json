@@ -1,41 +1,23 @@
 {
   "compilerOptions": {
     "allowJs": true,
-    "alwaysStrict": true,
-    "allowSyntheticDefaultImports": true,
-    "baseUrl": ".",
     "checkJs": true,
-    "declaration": true,
-    "declarationMap": true,
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
-    "incremental": true,
-    "jsx": "react-jsxdev",
+    "isolatedModules": true,
+    "jsx": "react-jsx",
     "lib": ["DOM", "DOM.Iterable", "ESNext"],
-    "strict": true,
-    "outDir": "dist",
     "module": "ESNext",
     "moduleResolution": "Bundler",
-    "skipLibCheck": true,
-    "sourceMap": true,
-    "target": "ES2017",
+    "noEmit": true,
     "paths": {
-      "@/*": ["src/*"]
-    }
-  },
-  "include": ["src/**/*", "types/*", "server.ts", "node_modules/vite/types/*"],
-  "exclude": ["dist/**/*"],
-  "ts-node": {
-    "transpileOnly": true,
-    "files": true,
-    "esm": true,
-    "moduleTypes": {
-     "prerender.ts": "cjs" 
+      "@/*": ["./src/*"]
     },
-    "compilerOptions": {
-      "module": "CommonJS",
-      "target": "ESNext",
-      "moduleResolution": "NodeNext"
-    }
-  }
+    "skipLibCheck": true,
+    "strict": true,
+    "target": "ESNext",
+    "types": ["node", "vite/client"]
+  },
+  "include": ["src/**/*", "e2e/**/*", "*.ts"],
+  "exclude": ["dist/**/*"]
 }
