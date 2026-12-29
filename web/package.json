@@ -54,6 +54,7 @@
     "string_decoder": "npm:@unabandoned/string_decoder@^1.4.4",
     "debug": "npm:@unabandoned/debug@^5.0.0",
     "http-errors": "npm:@unabandoned/http-errors@^3.0.0",
-    "mime-types": "npm:@unabandoned/mime-types@^4.0.0"
+    "mime-types": "npm:@unabandoned/mime-types@^4.0.0",
+    "postcss-selector-parser": "^6.1.6"
   }
 }
