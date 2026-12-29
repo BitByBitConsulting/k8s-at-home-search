@@ -74,10 +74,10 @@ class FluxHelmReleaseScanner:
     
     
     hajimari_icon = walk(
-      'spec.values.ingress.main.annotations.hajimari\.io/icon',
+      r'spec.values.ingress.main.annotations.hajimari\.io/icon',
       lambda x: x.strip()) or None
     hajimari_group = walk(
-      'spec.values.ingress.main.annotations.hajimari\.io/group',
+      r'spec.values.ingress.main.annotations.hajimari\.io/group',
       lambda x: x.strip()) or None
 
     return FluxHelmRelease.parse_obj(rest.dict() | {

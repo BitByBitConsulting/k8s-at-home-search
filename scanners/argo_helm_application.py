@@ -63,10 +63,10 @@ class ArgoHelmApplicationScanner:
 
 
         hajimari_icon = walk(
-            'spec.source.helm.valuesObject.ingress.main.annotations.hajimari\.io/icon',
+            r'spec.source.helm.valuesObject.ingress.main.annotations.hajimari\.io/icon',
             lambda x: x.strip()) or None
         hajimari_group = walk(
-            'spec.source.helm.valuesObject.ingress.main.annotations.hajimari\.io/group',
+            r'spec.source.helm.valuesObject.ingress.main.annotations.hajimari\.io/group',
             lambda x: x.strip()) or None
         return ArgoHelmApplication.parse_obj(rest.dict() | {
             'chart_name': chart_name,

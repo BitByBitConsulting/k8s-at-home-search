@@ -1,26 +1,61 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-a {
-  @apply underline text-blue-600 hover:text-blue-800 cursor-pointer dark:text-zinc-300 dark:hover:text-zinc-100
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: 0.25rem;
+  --radius-xs: calc(var(--radius) - 4px);
 }
-h1 {
-  @apply font-bold dark:text-gray-300 text-3xl
-}
-h2 {
-  @apply font-bold dark:text-gray-300 text-2xl
-}
-h3 {
-  @apply font-bold dark:text-gray-300 text-xl
-}
-h4 {
-  @apply font-bold dark:text-gray-300 text-lg
-}
-h5 {
-  @apply font-bold dark:text-gray-300 text-base
-}
-h6 {
-  @apply font-bold dark:text-gray-300 text-sm
+
+/* in the utilities layer, so that a:hover still wins over a plain class */
+@layer utilities {
+  a {
+    @apply underline text-blue-600 hover:text-blue-800 cursor-pointer dark:text-zinc-300 dark:hover:text-zinc-100
+  }
+  h1 {
+    @apply font-bold dark:text-gray-300 text-3xl
+  }
+  h2 {
+    @apply font-bold dark:text-gray-300 text-2xl
+  }
+  h3 {
+    @apply font-bold dark:text-gray-300 text-xl
+  }
+  h4 {
+    @apply font-bold dark:text-gray-300 text-lg
+  }
+  h5 {
+    @apply font-bold dark:text-gray-300 text-base
+  }
+  h6 {
+    @apply font-bold dark:text-gray-300 text-sm
+  }
 }
 @layer base {
   :root {
@@ -85,5 +120,15 @@ h6 {
   }
   html, body {
     @apply bg-background text-foreground;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  /* the browser default, which Tailwind 4 resets */
+  td, th {
+    padding: 1px;
+  }
+  ::placeholder {
+    color: var(--color-gray-400);
   }
 }

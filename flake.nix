@@ -51,8 +51,9 @@
               pkgs.curl
               pkgs.playwright-driver
               pkgs.nodePackages.zx
-              pkgs.nodePackages.npm
-              pkgs.nodePackages.yarn
+              # node:sqlite needs Node.js 23.4 or newer
+              nodejs
+              (pkgs.yarn.override { inherit nodejs; })
             ];
           };
         };

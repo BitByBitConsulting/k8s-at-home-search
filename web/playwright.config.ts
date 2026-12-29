@@ -1,7 +1,7 @@
 import type { PlaywrightTestConfig } from '@playwright/test';
 import { devices } from '@playwright/test';
 
-import { globSync } from 'glob';
+import { globSync } from 'node:fs';
 
 /**
  * Read environment variables from file.
@@ -28,7 +28,7 @@ function findBrowserPath(browserName: string) {
   if ("PLAYWRIGHT_BROWSERS_PATH" in process.env) {
     // glob browser
     if (browserName === "chromium") {
-      const browserPath = globSync(process.env["PLAYWRIGHT_BROWSERS_PATH"] + "/chromium-*/chrome-linux/chrome")[0];
+      const browserPath = globSync(process.env["PLAYWRIGHT_BROWSERS_PATH"] + "/chromium-*/chrome-linux*/chrome")[0];
       console.log("browserPath: " + browserPath);
       return browserPath;
     }

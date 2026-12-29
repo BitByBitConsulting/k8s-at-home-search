@@ -1,7 +1,7 @@
 import ReactDOM from 'react-dom/client'
-import { BrowserRouter } from 'react-router-dom'
+import { BrowserRouter } from 'react-router'
 import App, { AppData } from './App'
-import pako from 'pako';
+import { ungzip } from 'pako';
 
 function b64DecodeUnicode(str: string) { 
   // const raw = decodeURIComponent(Array.prototype.map.call(atob(str), function(c) {
@@ -12,7 +12,7 @@ function b64DecodeUnicode(str: string) {
 
   const input = Uint8Array.from(atob(str), c => c.charCodeAt(0));
   
-  return decoder.decode(pako.ungzip(input));
+  return decoder.decode(ungzip(input));
 }
 
 // app data is passed from server to client via window.__APP_DATA__

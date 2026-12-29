@@ -1,4 +1,4 @@
-import { Link, redirect } from "react-router-dom";
+import { Link, redirect } from "react-router";
 import { MINIMUM_COUNT, ReleaseInfo } from "../..//generators/helm-release/models";
 import { simplifyURL } from "../../utils";
 import Icon from "../icon";
@@ -21,8 +21,6 @@ const SEARCH_WEIGHTS = {
 
 const HRSearchResults = forwardRef<SearchInterface, P>(function HRSearchResults({search, releases}, ref) {
 
-    const fullHeight = "max-h-128";
-    const peerFullHeight = "peer-focus:max-h-128";
     const prevSearch = useRef("");
     const prevResults = useRef<ReleaseInfo[]>(releases);
     
@@ -76,7 +74,7 @@ const HRSearchResults = forwardRef<SearchInterface, P>(function HRSearchResults(
         }),
     )
 
-    return <div className={`${search === "" ? "max-h-0" : fullHeight} overflow-hidden ease-in-out duration-300 transition-[max-height] ${peerFullHeight}`}>
+    return <div className={`${search === "" ? "max-h-0" : ""} overflow-hidden ease-in-out duration-300 transition-[max-height]`}>
     {search !== "" && search.length > 1 &&
         <table className="w-full m-2 dark:text-gray-300">
         <thead>

@@ -1,5 +1,4 @@
-import sqlite3 from 'sqlite3';
-import { Database, open } from 'sqlite';
+import { DatabaseSync } from 'node:sqlite';
 import {
     collector as hrCollector,
     appDataGenerator as hrAppDataGenerator,
@@ -10,12 +9,12 @@ import {
     generateImagePageData,
 } from './src/generators/helm-release/generator';
 import type { RenderFunction } from './src/entry-server';
-import pako from 'pako';
+import { gzip } from 'pako';
 
 // use class, to avoid variables going back and forth
 export class Renderer {
-    public db?: Database<sqlite3.Database, sqlite3.Statement>;
-    public dbExtended?: Database<sqlite3.Database, sqlite3.Statement>;
+    public db?: DatabaseSync;
+    public dbExtended?: DatabaseSync;
     private appData: any;
     // we split the pageData, most popular pages get html files, the rest get bundled into a json file
     private htmlPageData: {
@@ -26,14 +25,8 @@ export class Renderer {
 
     // methods
     async prepareData() {
-        this.db = await open({
-            filename: 'repos.db',
-            driver: sqlite3.Database
-        });
-        this.dbExtended = await open({
-            filename: 'repos-extended.db',
-            driver: sqlite3.Database
-        });
+        this.db = new DatabaseSync('repos.db', { readOnly: true });
+        this.dbExtended = new DatabaseSync('repos-extended.db', { readOnly: true });
 
         const hrPageData = await hrCollector(this.db, this.dbExtended);
         for (const [key, pageData] of Object.entries(hrPageGenerator(hrPageData))) {
@@ -123,7 +116,7 @@ export class Renderer {
         )();
 
         function b64EncodeUnicode(data: string | undefined) {
-            return Buffer.from(pako.gzip(Buffer.from(data || "null", 'utf8'))).toString('base64');
+            return Buffer.from(gzip(Buffer.from(data || "null", 'utf8'))).toString('base64');
         }
         console.log("rendering", url);
 

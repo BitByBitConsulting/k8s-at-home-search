@@ -18,7 +18,7 @@ export function Top(props: any) {
                     repo.stars,
                     <div>
                     {(repoAlsoHasMap?.[repo.name] || []).sort().map((id: any) => (
-                        <span key={repo.url+'-intr-'+id} className="px-1 py-0.5 rounded bg-gray-200 text-gray-800 text-xs mr-1">
+                        <span key={repo.url+'-intr-'+id} className="px-1 py-0.5 rounded-sm bg-gray-200 text-gray-800 text-xs mr-1">
                                 {interestingIdToName[id]}
                         </span>
                     ))}
